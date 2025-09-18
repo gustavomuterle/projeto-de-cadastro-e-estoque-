@@ -29,13 +29,11 @@ class VENDA:
 def carregar_venda(linha):
     data, nome, quantidade, valor_total, cliente_nome = linha.split(";")
     produto_fake = PRODUTO(nome, 0.0, 0)
-    cliente_fake = Cliente("00000000000", cliente_nome, "", "", "")  # só pra exibir
+    cliente_fake = Cliente("00000000000", cliente_nome, "", "", "")
     venda = VENDA(produto_fake, int(quantidade), cliente_fake)
     venda.data = data
     venda.valor_total = float(valor_total)
     return venda
-
-
 
 class Cliente:
     def __init__(self, cpf, nome, data_nasc, endereco, telefone):
@@ -45,10 +43,9 @@ class Cliente:
         self.endereco = endereco
         self.telefone = telefone
 
-    def to_string(self):
+    def __str__(self):
         return f"{self.cpf};{self.nome};{self.data_nasc};{self.endereco};{self.telefone}"
 
-    @staticmethod
     def from_string(texto):
         cpf, nome, data_nasc, endereco, telefone = texto.strip().split(";")
         return Cliente(cpf, nome, data_nasc, endereco, telefone)
