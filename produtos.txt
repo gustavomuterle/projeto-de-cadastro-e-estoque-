@@ -3,3 +3,4 @@ coca 2L;12.0;10
 gin;20.0;8
 red label;89.89;100
 gelo de fruta;5.0;29
+água;3.0;8
